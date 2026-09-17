@@ -1,0 +1,4 @@
+[python-riptide-db-mysql]
+source = "github"
+github = "theCapypara/riptide-db-mysql"
+use_latest_release = true

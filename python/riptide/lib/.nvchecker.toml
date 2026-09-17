@@ -1,0 +1,4 @@
+[python-riptide-lib]
+source = "github"
+github = "theCapypara/riptide-lib"
+use_latest_release = true

@@ -1,0 +1,4 @@
+[python-riptide-proxy]
+source = "github"
+github = "theCapypara/riptide-proxy"
+use_latest_release = true

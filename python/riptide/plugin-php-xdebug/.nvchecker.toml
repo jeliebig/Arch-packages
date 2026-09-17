@@ -1,0 +1,4 @@
+[python-riptide-plugin-php-xdebug]
+source = "github"
+github = "theCapypara/riptide-plugin-php-xdebug"
+use_latest_release = true

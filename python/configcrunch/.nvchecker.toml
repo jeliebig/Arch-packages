@@ -1,0 +1,4 @@
+[python-configcrunch]
+source = "github"
+github = "theCapypara/configcrunch"
+use_latest_release = true

@@ -1,0 +1,4 @@
+[python-riptide-cli]
+source = "github"
+github = "theCapypara/riptide-cli"
+use_latest_release = true

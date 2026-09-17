@@ -1,0 +1,4 @@
+[python-riptide-engine-docker]
+source = "github"
+github = "theCapypara/riptide-engine-docker"
+use_latest_release = true
