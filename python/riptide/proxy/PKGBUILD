@@ -3,20 +3,27 @@
 pkgname=python-riptide-proxy
 _name=${pkgname#python-}
 pkgver="0.10.0"
-pkgrel=1
+pkgrel=2
 pkgdesc="Tool to manage development environments for web applications using containers - HTTP and WebSocket Reverse Proxy Server"
 arch=('any')
 url="https://github.com/theCapypara/${_name}"
 license=('MIT')
 groups=('riptide')
-depends=('python-riptide-lib' 'python-tornado' 'python-click' 'python-prctl' 'python-certauth')
+depends=('python-riptide-lib' 'python-tornado' 'python-click' 'python-prctl' 'python-certauth2')
 makedepends=(python-build python-installer python-wheel python-setuptools)
-checkdepends=()
 install=$pkgname.install
 source=(${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz
-        'riptide@.service')
+        'riptide@.service'
+        'replace_certauth_with_certauth2.patch')
 sha256sums=('8aae8156edbee8fa01f9ceb9d69efef4cbd624c089adb9e90ffccef46063dc89'
-            'cc13d0d41b8d8ffe2348d96db171402535d4be8f0f2dc5dadcc33f58f2bcd3b2')
+            'cc13d0d41b8d8ffe2348d96db171402535d4be8f0f2dc5dadcc33f58f2bcd3b2'
+            '7f6a9316e9489f4a99cf8d94a7d09f2e48768ce30848ddda5fef61f8467b9f14')
+
+prepare() {
+    cd "${_name}-${pkgver}"
+    
+    patch -Np1 -i ../replace_certauth_with_certauth2.patch
+}
 
 build() {
     cd "${_name}-${pkgver}"

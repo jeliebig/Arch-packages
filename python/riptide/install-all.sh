@@ -7,8 +7,8 @@ fi
 
 SCRIPT_DIR=$(dirname "$(realpath "${BASH_SOURCE[0]}")")
 PACMAN_BIN=$1
-AUR_PACKAGES=('python-hosts' 'python-certauth')
-PACKAGES=("${SCRIPT_DIR}/../configcrunch" "${SCRIPT_DIR}/lib" "${SCRIPT_DIR}/cli" "${SCRIPT_DIR}/proxy" "${SCRIPT_DIR}/engine-docker" "${SCRIPT_DIR}/db-mysql" "${SCRIPT_DIR}/plugin-php-xdebug")
+AUR_PACKAGES=('python-hosts')
+PACKAGES=("${SCRIPT_DIR}/../x509creds" "${SCRIPT_DIR}/../certauth2" "${SCRIPT_DIR}/../configcrunch" "${SCRIPT_DIR}/lib" "${SCRIPT_DIR}/cli" "${SCRIPT_DIR}/proxy" "${SCRIPT_DIR}/engine-docker" "${SCRIPT_DIR}/db-mysql" "${SCRIPT_DIR}/plugin-php-xdebug")
 
 not_installed=0
 no_root=0

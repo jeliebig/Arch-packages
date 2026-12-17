@@ -1,0 +1,15 @@
+--- a/src/x509creds/_vendor/crypto.py
++++ b/src/x509creds/_vendor/crypto.py
+@@ -2,8 +2,8 @@
+ from cryptography import x509
+ from cryptography.hazmat.primitives.hashes import HashAlgorithm
+ from cryptography.hazmat.primitives.asymmetric.types import (
+-    PRIVATE_KEY_TYPES as PrivateKey,
++    PrivateKeyTypes as PrivateKey,
+ )
+ from cryptography.hazmat.primitives.asymmetric.types import (
+-    PUBLIC_KEY_TYPES as PublicKey,
+-) 
+\ No newline at end of file
++    PublicKeyTypes as PublicKey,
++) 

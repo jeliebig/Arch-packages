@@ -1,0 +1,94 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index 0e1af24..6c54384 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -26,7 +26,7 @@ dependencies = [
+     "tornado >= 6.5",
+     "Click >= 8.2",
+     "python-prctl >= 1.8.1; sys_platform == 'linux'",
+-    "certauth >= 1.3"
++    "certauth2 >= 0.4.2"
+ ]
+ 
+ [project.optional-dependencies]
+diff --git a/requirements_base.txt b/requirements_base.txt
+index ef76271..75964f6 100644
+--- a/requirements_base.txt
++++ b/requirements_base.txt
+@@ -1,7 +1,7 @@
+ tornado==6.5.2
+ Click==8.3.1
+ python-prctl==1.8.1; sys_platform == 'linux'
+-certauth==1.3.0
++certauth2==0.4.2
+ guppy3==3.1.5
+ ruff
+ mypy
+diff --git a/riptide_proxy/ssl_key.py b/riptide_proxy/ssl_key.py
+index 3cb4aa9..e4f418d 100644
+--- a/riptide_proxy/ssl_key.py
++++ b/riptide_proxy/ssl_key.py
+@@ -3,7 +3,9 @@
+ import logging
+ import os
+ import socket
+-from certauth.certauth import CertificateAuthority
++from datetime import datetime, timedelta, UTC
++from certauth2 import CertificateAuthority
++from certauth2.creds_store import Encoding, ondiskCredentialStore
+ 
+ from riptide.config.files import riptide_config_dir
+ from riptide_proxy import LOGGER_NAME
+@@ -11,7 +13,7 @@ from riptide_proxy import LOGGER_NAME
+ RIPTIDE_PROXY_CONFIG_DIR = "riptide_proxy"
+ CA_NAME = "ca.pem"
+ 
+-NOT_VALID_AFTER = 364 * 24 * 60 * 60
++NOT_VALID_AFTER = timedelta(seconds=364 * 24 * 60 * 60)
+ 
+ logger = logging.getLogger(LOGGER_NAME)
+ 
+@@ -28,26 +30,30 @@ def get_ca_path():
+ 
+ def create_keys(temp_dir, common_name):
+     """Create wildcard certificate for the proxy base url."""
++    cert_store = ondiskCredentialStore(temp_dir, encoding=Encoding.PEM)
+     ca = CertificateAuthority(
+-        f"Riptide Proxy CA for {socket.gethostname()}",
+-        get_ca_path(),
+-        cert_cache=temp_dir,
++        (
++            get_ca_path(),
++            f"Riptide Proxy CA for {socket.gethostname()}",
++            None
++        ),
++        cert_store,
+         # Make it valid for 364 days, as per MacOS Catalina requirements
+         cert_not_after=NOT_VALID_AFTER,
++        domain_cert=True
+     )
+ 
+-    if ca.ca_cert.has_expired():
++    if ca.credentials.cert.not_valid_after_utc < datetime.now(UTC):
+         logger.warning(
+             "The CA certificate had to be re-generated because"
+             "it was no longer valid. You may need to re-import it,"
+             "please see the documentation."
+         )
+-        ca = CertificateAuthority(
+-            f"Riptide Proxy CA for {socket.gethostname()}",
+-            get_ca_path(),
+-            cert_cache=temp_dir,
+-            cert_not_after=NOT_VALID_AFTER,
+-            overwrite=True,
+-        )
+-
+-    return ca.get_wildcard_cert("*." + common_name)
++        os.remove(get_ca_path())
++        return create_keys(temp_dir, common_name)
++
++    wildcard_host = "*." + common_name
++    cert_creds = ca.load_creds(wildcard_host)
++    if cert_creds.cert.not_valid_after_utc < datetime.now(UTC):
++        ca.load_creds(wildcard_host, True)
++    return ca.store.stored_as(wildcard_host)[0]

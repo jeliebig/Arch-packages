@@ -1,0 +1,38 @@
+--- a/src/certauth2/__init__.py
++++ b/src/certauth2/__init__.py
+@@ -39,35 +39,6 @@
+     credentials: X509Credentials
+     store: CredentialsStore[T]
+ 
+-    @overload
+-    def __new__(
+-        self,
+-        credentials: "X509Credentials|ValidPath|tuple[ValidPath, str|None, str|None]",
+-        store: "int|ValidPath|None" = None,
+-        cert_not_before: DatetimeRef = None,
+-        cert_not_after: DatetimeRef = None,
+-        hash: "HashAlgorithm|None" = None,
+-        verify_tld: bool = True,
+-        domain_cert: bool = False,
+-    ) -> "CertificateAuthority[X509Credentials]":
+-        ...
+-
+-    @overload
+-    def __new__(
+-        self,
+-        credentials: "X509Credentials|ValidPath|tuple[ValidPath, str|None, str|None]",
+-        store: "CredentialsStore[T]" = None,
+-        cert_not_before: DatetimeRef = None,
+-        cert_not_after: DatetimeRef = None,
+-        hash: "HashAlgorithm|None" = None,
+-        verify_tld: bool = True,
+-        domain_cert: bool = False,
+-    ) -> "CertificateAuthority[T]":
+-        ...
+-
+-    def __new__(cls, *args, **kwds):
+-        return super().__new__(cls, *args, **kwds)
+-
+     def __init__(
+         self,
+         credentials: "X509Credentials|ValidPath|tuple[ValidPath, str|None, str|None]",

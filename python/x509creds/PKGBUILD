@@ -1,0 +1,35 @@
+# Maintainer: Julian Liebig <julian.liebig@tudock.de>
+
+pkgname=python-x509creds
+_name=${pkgname#python-}
+pkgver="0.10.2"
+pkgrel=1
+pkgdesc="x509 utilities to work load, dump a certificate, key and trust chain that can be used as credentials"
+arch=('any')
+url="https://github.com/jose-pr/pypki"
+license=('MIT')
+depends=('python-cryptography')
+makedepends=(python-build python-installer python-wheel python-setuptools)
+source=(
+    https://files.pythonhosted.org/packages/source/${_name::1}/${_name//-/_}/${_name//-/_}-$pkgver.tar.gz
+    setup-py.patch
+    crypto-py.patch)
+sha256sums=('1dcbaf5cdf3a787e42cca4ec541c2ede6c1039a13369b1261df62deef48b6b91'
+            'bb1beb4cefd4de5a5ddb41e9be4fcbb9f562d8a7a9701d6a1b62b63b5d8d2595'
+            '2ebd05efb0ef00d4f4f1e265cb475ffba05c0ef7c2467fd0e0e7fbc43fb06fbc')
+
+prepare() {
+    cd $_name-$pkgver
+    patch -Np1 -i ../setup-py.patch
+    patch -Np1 -i ../crypto-py.patch
+}
+
+build() {
+    cd $_name-$pkgver
+    python -m build --wheel --no-isolation
+}
+
+package() {
+    cd $_name-$pkgver
+    python -m installer --destdir="$pkgdir" dist/*.whl
+}

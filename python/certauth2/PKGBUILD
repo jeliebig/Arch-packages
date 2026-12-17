@@ -1,0 +1,34 @@
+# Maintainer: Julian Liebig <julian.liebig@tudock.de>
+
+pkgname=python-certauth2
+_name=${pkgname#python-}
+pkgver="0.4.2"
+pkgrel=1
+pkgdesc="Remake that works based on cryptography with minimal deps and advanced functions for credentials output and issuer ca input"
+arch=('any')
+url="https://github.com/jose-pr/pypki"
+license=('MIT')
+depends=('python-x509creds')
+makedepends=(python-build python-installer python-wheel python-setuptools)
+source=(https://files.pythonhosted.org/packages/source/${_name::1}/${_name//-/_}/${_name//-/_}-$pkgver.tar.gz
+        setup-py.patch
+        init-py.patch)
+sha256sums=('ae75cdd5914420fc83fbd38082f0fcc470c4df049ecbb36957940e604189a881'
+            'c9baeff2c8b3875bf7b8db43f29f4c4e2ef643f922600b0e30d11bf9cae4f7c3'
+            '014824d9a9b6c72cb761bed8c344b121a8e5496abc1fc17474c70f6fbfeea5a7')
+
+prepare() {
+    cd $_name-$pkgver
+    patch -Np1 -i ../setup-py.patch
+    patch -Np1 -i ../init-py.patch
+}
+
+build() {
+    cd $_name-$pkgver
+    python -m build --wheel --no-isolation
+}
+
+package() {
+    cd $_name-$pkgver
+    python -m installer --destdir="$pkgdir" dist/*.whl
+}
