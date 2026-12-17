@@ -2,7 +2,7 @@
 
 pkgname=python-configcrunch
 _name=${pkgname#python-}
-pkgver="2.1.1"
+pkgver="2.2.0"
 pkgrel=1
 pkgdesc="Configuration parser based on YAML-Files with support for variables, overlaying and hierarchies"
 arch=('any')
@@ -13,7 +13,7 @@ depends=('python-schema')
 makedepends=('python-build' 'python-installer' 'python-wheel' 'python-setuptools' 'python-setuptools-rust')
 checkdepends=('python-tox')
 source=(${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz)
-sha256sums=('d54d647d84f832ef8cba8e67f06bee1e8e7cc94b9a8e663c18ca7bba37f9b608')
+sha256sums=('78f7e8f25391619750330a4e1cd981a4b6bc59324dd0845dee9e29bcd4240aa1')
 
 build() {
     cd "${_name}-${pkgver}"
