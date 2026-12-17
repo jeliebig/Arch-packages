@@ -4,6 +4,10 @@ pkgver=9.15_1
 pkgrel=1
 pkgdesc="Sentinel LDK runtime supporting Sentinel, Sentinel HL, HASP 4, and Hardlock keys."
 arch=('x86_64')
+# Better URL: https://supportportal.thalesgroup.com/csm?id=csm_product&table=sn_customerservice_product_name&sys_id=50303b92db852e00d298728dae96199d
+# First link under Product Versions
+# Download Sentinel-LDK.tar.gz
+# Extract Sentinel-LDK/Redistribute/Runtime/akusbd_10.33-1_amd64.deb
 url="https://cpl.thalesgroup.com/software-monetization/license-development-kit-ldk"
 license=('proprietary')
 provides=(aksusbd)
